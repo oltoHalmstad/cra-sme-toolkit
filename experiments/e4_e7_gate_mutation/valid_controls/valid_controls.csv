@@ -1,0 +1,9 @@
+control,description,product_id,as_of,scope,expected,engine,engine_reasons,legacy_v11,matches_expected
+VC01,reference bundle (as in the mutation suite),DEMO-001,2027-12-20T12:00:00+00:00,full,PASS,PASS,,PASS,True
+VC02,"other product, version and build",DEMO-002,2027-12-20T12:00:00+00:00,full,PASS,PASS,,PASS,True
+VC03,"third product, version and build",DEMO-003,2027-12-20T12:00:00+00:00,full,PASS,PASS,,PASS,True
+VC04,assessed 30 min after the last approval,DEMO-001,2027-12-19T13:00:00+00:00,full,PASS,PASS,,PASS,True
+VC05,vulnerability and KEV scans 6.9 days old (limit 7),DEMO-001,2027-12-26T07:37:00+00:00,full,PASS,PASS,,PASS,True
+VC06,decision bound to the expected build and product,DEMO-001,2027-12-20T12:00:00+00:00,full,PASS,PASS,,PASS,True
+VC07,security-only scope (research replay),DEMO-001,2027-12-20T12:00:00+00:00,security,PASS,PASS,,PASS,True
+VC08,"other product, security-only scope",DEMO-002,2027-12-20T12:00:00+00:00,security,PASS,PASS,,PASS,True

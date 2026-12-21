@@ -1,0 +1,5 @@
+gate,not_pass,n,pass_on_empty_invalid,n_empty,pass_on_declared_incomplete,n_declared
+FC-any,105,144,0,5,13,20
+FC-high,75,144,0,5,19,20
+crasme_v1_2,89,144,0,5,19,20
+cvss7,70,144,5,5,19,20

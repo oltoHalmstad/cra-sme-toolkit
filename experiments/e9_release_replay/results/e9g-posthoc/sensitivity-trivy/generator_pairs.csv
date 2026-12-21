@@ -1,0 +1,145 @@
+product_id,tag,declared_ecosystem,inventory_status,syft_present,syft_n_eco,syft_evaluable,syft_coverage,second_present,second_n_eco,second_evaluable,second_coverage
+zigbee2mqtt,1.42.0,npm,lockfile,True,186,True,0.995,True,185,True,1.0
+zigbee2mqtt,2.1.3,npm,lockfile,True,377,True,1.0,True,162,True,1.0
+zigbee2mqtt,2.4.0,npm,lockfile,True,296,True,1.0,True,164,True,1.0
+zigbee2mqtt,2.6.1,npm,lockfile,True,303,True,1.0,True,167,True,1.0
+zigbee2mqtt,2.7.1,npm,lockfile,True,298,True,1.0,True,145,True,1.0
+zigbee2mqtt,2.9.1,npm,lockfile,True,295,True,1.0,True,146,True,1.0
+zigbee2mqtt,2.12.0,npm,lockfile,True,295,True,1.0,True,146,True,1.0
+zigbee2mqtt,2.14.1,npm,lockfile,True,287,True,1.0,True,108,True,1.0
+node-red,4.0.8,npm,lockfile-missing,True,0,False,,True,0,False,
+node-red,4.0.9,npm,lockfile-missing,True,0,False,,True,0,False,
+node-red,4.1.0,npm,lockfile-missing,True,0,False,,True,0,False,
+node-red,4.1.2,npm,lockfile-missing,True,0,False,,True,0,False,
+node-red,4.1.8,npm,lockfile,True,257,True,0.996,True,256,True,1.0
+node-red,5.0.0,npm,lockfile,True,391,True,0.997,True,390,True,1.0
+node-red,4.1.15,npm,lockfile,True,396,True,0.997,True,395,True,1.0
+homebridge,v1.8.5,npm,lockfile,True,103,True,0.99,True,0,False,
+homebridge,v1.9.0,npm,lockfile,True,112,True,0.991,True,0,False,
+homebridge,v1.10.0,npm,lockfile,True,112,True,0.991,True,0,False,
+homebridge,v1.11.0,npm,lockfile,True,112,True,0.991,True,0,False,
+homebridge,v1.11.1,npm,lockfile,True,111,True,0.991,True,0,False,
+homebridge,v1.11.4,npm,lockfile,True,51,True,0.98,True,0,False,
+homebridge,v2.1.0,npm,lockfile,True,55,True,0.982,True,0,False,
+homebridge,v2.4.0,npm,lockfile,True,52,True,0.981,True,0,False,
+zwave-js-ui,v9.29.0,npm,lockfile,True,403,True,0.998,True,402,True,1.0
+zwave-js-ui,v10.1.3,npm,lockfile,True,376,True,0.997,True,375,True,1.0
+zwave-js-ui,v10.7.0,npm,lockfile,True,377,True,0.997,True,376,True,1.0
+zwave-js-ui,v11.3.1,npm,lockfile,True,543,True,0.998,True,542,True,1.0
+zwave-js-ui,v11.9.1,npm,lockfile,True,548,True,0.998,True,547,True,1.0
+zwave-js-ui,v11.15.1,npm,lockfile,True,546,True,0.998,True,545,True,1.0
+zwave-js-ui,v11.21.1,npm,lockfile,True,389,True,0.997,True,388,True,1.0
+zwave-js-ui,v11.24.2,npm,lockfile,True,395,True,0.997,True,394,True,1.0
+home-assistant,2024.12.5,PyPI,lockfile,True,1068,True,0.066,True,42,True,1.0
+home-assistant,2025.3.4,PyPI,lockfile,True,1092,True,0.067,True,45,True,1.0
+home-assistant,2025.6.3,PyPI,lockfile,True,1102,True,0.068,True,55,True,1.0
+home-assistant,2025.9.4,PyPI,lockfile,True,1108,True,0.068,True,46,True,1.0
+home-assistant,2025.12.5,PyPI,lockfile,True,1139,True,0.067,True,46,True,1.0
+home-assistant,2026.3.4,PyPI,lockfile,True,1172,True,0.067,True,54,True,1.0
+home-assistant,2026.6.4,PyPI,lockfile,True,1206,True,0.067,True,56,True,0.982
+home-assistant,2026.9.4,PyPI,lockfile,True,1235,True,0.066,True,56,True,0.964
+esphome,2024.12.2,PyPI,lockfile,True,36,True,0.611,True,22,True,1.0
+esphome,2025.3.3,PyPI,lockfile,True,36,True,0.611,True,22,True,1.0
+esphome,2025.6.2,PyPI,lockfile,True,37,True,0.622,True,23,True,1.0
+esphome,2025.9.2,PyPI,lockfile,True,37,True,0.622,True,23,True,1.0
+esphome,2025.12.4,PyPI,lockfile,True,38,True,0.632,True,24,True,1.0
+esphome,2026.3.1,PyPI,lockfile,True,40,True,0.65,True,26,True,1.0
+esphome,2026.6.3,PyPI,lockfile,True,43,True,0.628,True,27,True,1.0
+esphome,2026.9.1,PyPI,lockfile,True,47,True,0.596,True,30,True,0.933
+octoprint,1.10.3,PyPI,"resolve-in-ci (pip, no lockfile)",True,2,False,,True,0,False,
+octoprint,1.11.2,PyPI,"resolve-in-ci (pip, no lockfile)",True,4,False,,True,0,False,
+octoprint,1.11.3,PyPI,"resolve-in-ci (pip, no lockfile)",True,5,False,,True,0,False,
+octoprint,1.11.5,PyPI,"resolve-in-ci (pip, no lockfile)",True,5,False,,True,0,False,
+octoprint,1.11.7,PyPI,"resolve-in-ci (pip, no lockfile)",True,5,False,,True,0,False,
+octoprint,1.11.8,PyPI,"resolve-in-ci (pip, no lockfile)",True,5,False,,True,0,False,
+frigate,v0.15.0,PyPI,lockfile,True,10,True,0.6,True,0,False,
+frigate,v0.15.1,PyPI,lockfile,True,10,True,0.6,True,0,False,
+frigate,v0.16.1,PyPI,lockfile,True,16,True,0.375,True,0,False,
+frigate,v0.16.3,PyPI,lockfile,True,16,True,0.375,True,0,False,
+frigate,v0.17.1,PyPI,lockfile,True,13,True,0.231,True,0,False,
+frigate,v0.17.2,PyPI,lockfile,True,13,True,0.231,True,0,False,
+frigate,v0.18.0,PyPI,lockfile,True,20,True,0.15,True,0,False,
+adguardhome,v0.107.55,Go,lockfile,True,112,True,0.589,True,104,True,0.51
+adguardhome,v0.107.59,Go,lockfile,True,118,True,0.992,True,103,True,0.942
+adguardhome,v0.107.63,Go,lockfile,True,118,True,0.992,True,102,True,0.941
+adguardhome,v0.107.67,Go,lockfile,True,119,True,0.992,True,99,True,0.939
+adguardhome,v0.107.71,Go,lockfile,True,116,True,0.991,True,96,True,0.938
+adguardhome,v0.107.73,Go,lockfile,True,120,True,0.992,True,99,True,0.939
+adguardhome,v0.107.77,Go,lockfile,True,125,True,0.992,True,100,True,0.94
+adguardhome,v0.107.79,Go,lockfile,True,132,True,0.992,True,106,True,0.934
+headscale,v0.25.1,Go,lockfile,True,246,True,0.996,True,202,True,0.975
+headscale,v0.26.1,Go,lockfile,True,239,True,0.996,True,201,True,0.975
+headscale,v0.27.1,Go,lockfile,True,257,True,0.996,True,207,True,0.981
+headscale,v0.28.0,Go,lockfile,True,266,True,0.996,True,200,True,0.98
+headscale,v0.29.1,Go,lockfile,True,283,True,0.996,True,218,True,0.977
+headscale,v0.29.4,Go,lockfile,True,283,True,0.996,True,218,True,0.977
+traefik,v3.2.3,Go,lockfile,True,425,True,0.993,True,376,True,0.915
+traefik,v3.3.5,Go,lockfile,True,430,True,0.993,True,380,True,0.916
+traefik,v3.4.3,Go,lockfile,True,433,True,0.993,True,383,True,0.916
+traefik,v3.5.3,Go,lockfile,True,448,True,0.993,True,392,True,0.918
+traefik,v3.6.6,Go,lockfile,True,468,True,0.987,True,407,True,0.916
+traefik,v3.6.12,Go,lockfile,True,469,True,0.987,True,408,True,0.919
+traefik,v3.7.6,Go,lockfile,True,477,True,0.985,True,406,True,0.941
+traefik,v3.7.13,Go,lockfile,True,486,True,0.986,True,411,True,0.942
+telegraf,v1.33.0,Go,lockfile,True,673,True,0.999,True,530,True,0.909
+telegraf,v1.34.1,Go,lockfile,True,688,True,0.999,True,537,True,0.909
+telegraf,v1.35.1,Go,lockfile,True,722,True,0.999,True,567,True,0.912
+telegraf,v1.36.2,Go,lockfile,True,735,True,0.999,True,575,True,0.913
+telegraf,v1.37.0,Go,lockfile,True,755,True,0.999,True,593,True,0.916
+telegraf,v1.38.2,Go,lockfile,True,768,True,0.999,True,604,True,0.917
+telegraf,v1.39.1,Go,lockfile,True,786,True,0.999,True,615,True,0.917
+telegraf,v1.40.1,Go,lockfile,True,790,True,0.999,True,622,True,0.918
+evcc,0.132.0,Go,lockfile,True,238,True,0.996,True,197,True,0.954
+evcc,0.202.1,Go,lockfile,True,251,True,0.996,True,202,True,0.955
+evcc,0.204.5,Go,lockfile,True,264,True,0.996,True,213,True,0.958
+evcc,0.208.1,Go,lockfile,True,292,True,0.997,True,239,True,0.962
+evcc,0.300.2,Go,lockfile,True,300,True,0.997,True,247,True,0.964
+evcc,0.303.2,Go,lockfile,True,302,True,0.997,True,245,True,0.967
+evcc,0.310.1,Go,lockfile,True,301,True,0.997,True,241,True,0.963
+evcc,0.316.1,Go,lockfile,True,322,True,0.997,True,255,True,0.957
+thingsboard,v3.9,Maven,resolve-in-ci (maven),True,202,True,0.104,True,170,True,0.118
+thingsboard,v3.9.1,Maven,resolve-in-ci (maven),True,202,True,0.104,True,170,True,0.118
+thingsboard,v4.0.1,Maven,resolve-in-ci (maven),True,205,True,0.102,True,173,True,0.116
+thingsboard,v4.2,Maven,resolve-in-ci (maven),True,216,True,0.102,True,183,True,0.115
+thingsboard,v4.2.1.1,Maven,resolve-in-ci (maven),True,218,True,0.711,True,185,True,0.822
+thingsboard,v4.3.1.1,Maven,resolve-in-ci (maven),True,219,True,0.721,True,186,True,0.833
+thingsboard,v4.3.1.3,Maven,resolve-in-ci (maven),True,218,True,0.716,True,184,True,0.832
+thingsboard,v4.4,Maven,resolve-in-ci (maven),True,307,True,0.0,True,263,True,0.0
+openhab-core,4.3.1,Maven,resolve-in-ci (maven),True,342,True,0.83,True,328,True,0.866
+openhab-core,4.3.4,Maven,resolve-in-ci (maven),True,342,True,0.83,True,328,True,0.866
+openhab-core,4.3.5,Maven,resolve-in-ci (maven),True,342,True,0.83,True,328,True,0.866
+openhab-core,4.3.7,Maven,resolve-in-ci (maven),True,341,True,0.833,True,328,True,0.866
+openhab-core,5.1.0,Maven,resolve-in-ci (maven),True,355,True,0.839,True,341,True,0.871
+openhab-core,5.1.3,Maven,resolve-in-ci (maven),True,355,True,0.839,True,341,True,0.871
+openhab-core,4.3.11,Maven,resolve-in-ci (maven),True,341,True,0.833,True,328,True,0.866
+openhab-core,5.2.1,Maven,resolve-in-ci (maven),True,362,True,0.843,True,348,True,0.874
+mosquitto,v2.0.20,none,no-package-manifest (C),True,0,False,,True,0,False,
+mosquitto,v2.0.21,none,no-package-manifest (C),True,0,False,,True,0,False,
+mosquitto,v2.0.22,none,no-package-manifest (C),True,0,False,,True,0,False,
+mosquitto,v2.1.2,none,no-package-manifest (C),True,0,False,,True,0,False,
+tasmota,v14.4.1,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v14.5.0,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v15.0.1,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v15.2.0,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v15.3.0,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v15.5.0,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+tasmota,v15.6.0,none,no-package-manifest (C/PlatformIO),True,0,False,,True,0,False,
+pihole-ftl,v6.1,none,no-package-manifest (C),True,0,False,,True,0,False,
+pihole-ftl,v6.2.3,none,no-package-manifest (C),True,0,False,,True,0,False,
+pihole-ftl,v6.4.1,none,no-package-manifest (C),True,0,False,,True,0,False,
+pihole-ftl,v6.5,none,no-package-manifest (C),True,0,False,,True,0,False,
+pihole-ftl,v6.6.2,none,no-package-manifest (C),True,0,False,,True,0,False,
+pihole-ftl,v6.7.1,none,no-package-manifest (C),True,0,False,,True,0,False,
+influxdb3,v3.2.0,crates.io,lockfile,True,615,True,0.826,True,475,True,0.922
+influxdb3,v3.5.0,crates.io,lockfile,True,638,True,0.846,True,491,True,0.957
+influxdb3,v3.8.0,crates.io,lockfile,True,644,True,0.842,True,541,True,0.904
+influxdb3,v3.8.3,crates.io,lockfile,True,648,True,0.843,True,545,True,0.905
+influxdb3,v3.9.6,crates.io,lockfile,True,769,True,0.84,True,689,True,0.827
+influxdb3,v3.11.5,crates.io,lockfile,True,780,True,0.84,True,691,True,0.825
+emqx,v5.8.4,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,v5.8.6,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,6.0.0,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,v5.8.9,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,6.2.0,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,6.0.3,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,
+emqx,6.1.5,Hex,"resolve-in-ci (rebar3, no committed lock)",True,0,False,,True,0,False,

@@ -65,7 +65,19 @@ def test_set_doi_concept_and_version(tmp_path, monkeypatch):
 
 def test_repository_cites_zenodo_doi():
     import yaml
-    assert yaml.safe_load((ROOT / "CITATION.cff").read_text())["doi"].startswith("10.5281/zenodo.")
+    import json
+    citation = yaml.safe_load((ROOT / "CITATION.cff").read_text())
+    previous = "10.5281/zenodo.23502171"
+    assert previous in (ROOT / "README.md").read_text()
+    related = json.loads((ROOT / ".zenodo.json").read_text())["related_identifiers"]
+    assert any(r["identifier"] == previous and r["relation"] == "isNewVersionOf" for r in related)
+    # A new release must not claim the preceding version's DOI.
+    version_url = f"{citation['repository-code']}/tree/v{citation['version']}"
+    if "doi" in citation:
+        assert citation["doi"].startswith("10.5281/zenodo.") and citation["doi"] != previous
+    else:
+        assert citation["url"] == version_url
+        assert json.loads((ROOT / "codemeta.json").read_text())["identifier"] == version_url
     assert "ZENODO-DOI-PLACEHOLDER" not in (ROOT / "README.md").read_text()
 
 

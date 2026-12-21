@@ -1,0 +1,40 @@
+# E9-H held-out study: resolve the inventories that are not committed lockfiles (manual trigger).
+# Same settings as the E9 resolve job, but reads e9h_heldout/heldout_releases.csv and writes only to
+# e9h_heldout/inventories/ (the 144-release E9 inventories are never touched).
+# Pending resolutions: octoprint (pip, 2), thingsboard and openhab-core (Maven, 5), emqx (rebar3, 3).
+# No-manifest products (mosquitto, tasmota, pihole-ftl; 4 releases) get the E9 Syft fallback, as in E9.
+# Output: artifact "e9h-inv-<product>"; review it and commit it to e9h_heldout/inventories/ before labelling.
+name: e9h-resolve
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [octoprint, thingsboard, openhab-core, emqx, mosquitto, tasmota, pihole-ftl]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: anchore/sbom-action/download-syft@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+      - run: python -m pip install -q -c constraints-ci.txt -e . && python -m pip install -q uv
+      - name: Resolve held-out inventories as of each release date
+        run: >
+          python tools/replay/resolve_ci.py --e9 experiments/e9_release_replay --product ${{ matrix.product }}
+          --releases experiments/e9_release_replay/e9h_heldout/heldout_releases.csv
+          --inventories experiments/e9_release_replay/e9h_heldout/inventories
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e9h-inv-${{ matrix.product }}
+          path: |
+            experiments/e9_release_replay/e9h_heldout/inventories/${{ matrix.product }}
+            experiments/e9_release_replay/e9h_heldout/inventories/summary_ci_${{ matrix.product }}.csv
+          if-no-files-found: warn

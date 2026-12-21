@@ -4,21 +4,21 @@
 [![ci](https://github.com/oltoHalmstad/cra-sme-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/oltoHalmstad/cra-sme-toolkit/actions/workflows/ci.yml)
 ![licence: Apache-2.0 (code) / CC BY 4.0 (docs, data)](https://img.shields.io/badge/licence-Apache--2.0%20%7C%20CC%20BY%204.0-blue)
 
-**A risk-driven, evidence-based research toolkit for implementing the EU Cyber Resilience Act (Regulation (EU) 2024/2847) in SMEs.** Version 1.3.0, research edition, 18 October 2026.
+**A risk-driven, evidence-based research toolkit for implementing the EU Cyber Resilience Act (Regulation (EU) 2024/2847) in SMEs.** Version 1.3.1, research edition, 21 December 2026.
 
 > **Not legal advice. Not an official CRA assessment. Not a certification.** The risk scores are research instruments and are not EU thresholds. Nothing here establishes CRA applicability or conformity.
 
 ## Install and run
 ```bash
 git clone https://github.com/oltoHalmstad/cra-sme-toolkit && cd cra-sme-toolkit
-# (or download the citable release archive from https://doi.org/10.5281/zenodo.23502171)
+# (or download the earlier v1.3.0 archive from https://doi.org/10.5281/zenodo.23502171)
 python -m pip install -e ".[test,notebooks]"     # Python ≥ 3.12
-pytest                                            # ~280 tests; workbook parity needs LibreOffice
+pytest                                            # needs the [test] extra
 python tools/run_notebooks.py                     # re-execute the eight notebooks
 ```
 
 ## How to cite
-Cite the Zenodo DOI of the version you used. GitHub's "Cite this repository" button reads `CITATION.cff`.
+For [v1.3.1](https://github.com/oltoHalmstad/cra-sme-toolkit/tree/v1.3.1), cite the GitHub version until a version-specific DOI is available. The DOI badge and citation below refer to v1.3.0. GitHub's "Cite this repository" button reads `CITATION.cff`.
 
 > Torstensson, O., & Prokopovych-Tkachenko, D. (2026). *CRA-SME Toolkit: a risk-driven, evidence-based research toolkit for EU Cyber Resilience Act implementation in SMEs* (Version 1.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23502171
 
@@ -46,18 +46,22 @@ The release-decision engine (`crasme-gate`) returns one of three verdicts:
 The engine never determines legal conformity: `legal_conformity` is always `NOT_DETERMINED_BY_TOOL`. Risk scores are not an input. The shipped obligation catalogue is **legally unverified**, so out of the box the best possible verdict is REVIEW_REQUIRED (see `examples/demo-release/`).
 
 ```bash
-crasme-gate --bundle examples/demo-release --policy examples/demo-policy.yaml --as-of 2027-12-20T12:00:00Z --out /tmp/decision.json   # → REVIEW_REQUIRED
+crasme-gate --bundle examples/demo-release --policy examples/demo-policy.yaml --as-of 2027-12-20T12:00:00Z --out /tmp/decision.json   # → REVIEW_REQUIRED (exit code 2)
 python tools/mutation_suite.py        # 69 seeded faults: false-green 0/69 (legacy v1.1: 63/69)
 ```
+The demo uses a fixed assessment date, 20 Dec 2027, after the CRA's general application date (11 Dec 2027, Art. 71); the synthetic demo evidence is dated 19 Dec 2027. A fixed date keeps the example reproducible; at an earlier date the engine reports the later obligations as not yet in force.
+
+`crasme-gate` exit codes: 0 PASS · 1 FAIL · 2 REVIEW_REQUIRED · 3 engine or configuration error (recorded as REVIEW_REQUIRED).
 
 ## New in 1.3.0: E9 release replay and completeness-aware gating
-- **E9 (pre-registered, 10.5281/zenodo.23438234):** the gates are replayed on **144 real releases of 20 open-source IoT and network products**, using only what was knowable on each release date (OSV, CISA KEV, registry data). Results: `experiments/e9_release_replay/results/run-39047161461/RESULTS.md`.
+- **E9 (pre-registered, 10.5281/zenodo.23438234):** the gates are replayed on **144 real releases of 20 open-source IoT and network products**, date-filtered: only advisories, KEV listings and fixed versions published by each release date count (OSV, CISA KEV, registry data); OSV ranges, aliases and severity come from the cached record revision, so later edits apply with hindsight. Results: `experiments/e9_release_replay/results/run-39047161461/RESULTS.md`.
   - No assessable release shipped an already KEV-listed vulnerability (0/119).
   - 58% shipped a version-matched high or critical one.
   - Consecutive releases share a median of 53% of their components (Jaccard similarity 0.53).
   - The fail-safe engine passes no empty or invalid inventory, but does pass present-yet-incomplete ones (19/20).
 - **E9-G (post hoc, exploratory):** `crasme/completeness.py` adds three inventory-completeness rules. Protocol: `experiments/e9_release_replay/E9G-PROTOCOL.md`; results: `results/e9g-posthoc/`.
-- **Manual-validation kit:** `crasme/validation.py` and `tools/replay/validation.py` draw a seeded, blinded sample and compute Cohen's κ and precision.
+- **Manual-validation kit:** `crasme/validation.py` and `tools/replay/validation.py` draw a seeded, blinded sample and compute Cohen's κ and precision. E9 result (pre-adjudication): two independent raters agreed on 17/30 high-severity matches, κ = 0.145 (95% bootstrap CI −0.032 to 0.370); labels and scorer output: https://doi.org/10.5281/zenodo.24217426.
+- **New in 1.3.1 (post hoc, exploratory):** a coverage-threshold sweep and binary fail-closed comparators, `results/e9g-posthoc/sensitivity/`; eight valid-evidence controls (`python tools/valid_controls.py`); a second SBOM generator (Trivy, `results/e9g-posthoc/sensitivity-trivy/`); a protocol and packet generator for future held-out validation (`e9h_heldout/`, not yet frozen or run).
 - **Reproducibility:** an offline re-run from the archived data cache reproduces the core result tables byte for byte (`tools/replay/run_replay.py`).
 
 Quick replay demo on the bundled **synthetic** cache (no network needed):
@@ -89,7 +93,7 @@ python tools/replay/run_replay.py --e9 experiments/e9_release_replay \
 | `automation/security-scan.v1.2.yml` | SHA-pinned evidence workflow (v1.2: fail-safe, single decision) |
 | `experiments/` | Protocols E1–E8, pre-registration, interview guide, data templates, E1 pilot results |
 | `notebooks/` | Seven executed Jupyter notebooks (risk sensitivity, inter-rater, SBOM/scanner, traceability, Art. 14 tabletop, pilot analysis, gate mutation) |
-| `tests/` | pytest suite (`pip install -r requirements.txt && pytest`) |
+| `tests/` | pytest suite (`pip install -e ".[test]" && pytest`; without the `test` extra, tests needing statsmodels fail) |
 | `comparison/` | Existing-solutions landscape and verified related-work list |
 
 Synthetic data is always labelled as such; only `experiments/e1_sbom_benchmark/pilot-results/` contains real tool output.
@@ -112,7 +116,7 @@ Synthetic data is always labelled as such; only `experiments/e1_sbom_benchmark/p
 7. Set up CVD intake, reportability triage and reporting escalation with on-call coverage.
 8. Review technical file and conformity path before product release.
 
-**Important dates:** Article 14 notifications apply since 11 September 2026; the CRA main application is 11 December 2027. In-scope products already available on the EU market may have reporting duties even before the main application date. See official sources below.
+**Important dates (Art. 71):** Chapter IV (notified bodies) applies since 11 June 2026; Article 14 notifications apply since 11 September 2026; the CRA's general application is 11 December 2027. In-scope products already available on the EU market may have reporting duties even before the main application date. See official sources below.
 
 **Official sources:**
 - https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng

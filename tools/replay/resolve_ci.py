@@ -92,14 +92,21 @@ def main(argv=None):
     ap.add_argument("--e9", required=True)
     ap.add_argument("--product", required=True)
     ap.add_argument("--workdir", default="/tmp/e9-work")
+    ap.add_argument("--releases", help="release manifest (default: <e9>/releases.csv; E9-H: e9h_heldout/heldout_releases.csv)")
+    ap.add_argument("--inventories", help="inventory directory with summary.csv (default: <e9>/inventories); "
+                                          "use a separate directory for E9-H so the E9 inventories are never overwritten")
     a = ap.parse_args(argv)
     e9 = Path(a.e9)
-    summary = list(csv.DictReader(open(e9 / "inventories" / "summary.csv")))
-    rel = {(r["product_id"], r["tag"]): r for r in csv.DictReader(open(e9 / "releases.csv"))}
+    inv_dir = Path(a.inventories) if a.inventories else e9 / "inventories"
+    rel_csv = Path(a.releases) if a.releases else e9 / "releases.csv"
+    summary = list(csv.DictReader(open(inv_dir / "summary.csv")))
+    rel = {(r["product_id"], r["tag"]): r for r in csv.DictReader(open(rel_csv)) if r.get("excluded", "no") != "yes"}
     log = []
     for s in summary:
         if s["product_id"] != a.product or s["inventory_status"] == "lockfile":
             continue
+        if (s["product_id"], s["tag"]) not in rel:
+            raise SystemExit(f"{s['product_id']} {s['tag']} is in {inv_dir}/summary.csv but not in {rel_csv}")
         r = rel[(s["product_id"], s["tag"])]
         fn = STRATEGY.get(s["inventory_status"], resolve_syft)
         src = Path(a.workdir) / f"{a.product}-{s['tag']}"
@@ -110,14 +117,15 @@ def main(argv=None):
             pk, err = None, str(e)[-300:]
         status = f"ci:{fn.__name__.replace('resolve_', '')}:" + ("ok" if pk else "failed")
         if pk:
-            with open(e9 / "inventories" / a.product / f"{s['tag']}.csv", "w", newline="") as fh:
+            (inv_dir / a.product).mkdir(parents=True, exist_ok=True)
+            with open(inv_dir / a.product / f"{s['tag']}.csv", "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=["ecosystem", "name", "version", "dev", "source"])
                 w.writeheader()
                 w.writerows(sorted(({"ecosystem": p.ecosystem, "name": p.name, "version": p.version, "dev": p.dev,
                                      "source": status} for p in pk), key=lambda x: (x["ecosystem"], x["name"], x["version"])))
         log.append({"product_id": a.product, "tag": s["tag"], "status": status, "n": len(pk or []), "error": err})
         print(log[-1])
-    p = e9 / "inventories" / f"summary_ci_{a.product}.csv"
+    p = inv_dir / f"summary_ci_{a.product}.csv"
     if log:
         with open(p, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(log[0].keys()))

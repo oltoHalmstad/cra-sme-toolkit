@@ -6,7 +6,7 @@
 - 5,899 runtime packages and 4,958 OSV records
 - **0 unfetched**
 - KEV catalogue 2026.10.16 (1,748 entries), fetched directly from cisa.gov. `kev_dates.csv` holds the CVE IDs and dates the analysis uses; the full JSON is on branch `e9-results-run-39047161461`, with its SHA-256 in `kev_catalog.json`.
-- The OSV cache (artifact `e9-osv-cache`, kept 90 days) should be archived as a Zenodo dataset for exact reproduction.
+- The OSV cache (artifact `e9-osv-cache`, kept 90 days) should be archived as a Zenodo dataset for exact reproduction. *(Update, Dec 2026: archived with the raw results at https://doi.org/10.5281/zenodo.23441593.)*
 
 **Sample:** 144 releases of 20 products. Numbers are from `ANALYSIS.json` (`tools/replay/analyze_e9.py`). Proportions carry 95% Wilson CIs, plus a product-level cluster bootstrap (5,000 resamples, seed 2026) where shown.
 
@@ -36,6 +36,7 @@ Every release that `cvss7` failed, CRA-SME sent to REVIEW (70/70). CRA-SME also 
 Excluding releases with undecidable matches removes frigate (7 releases; its requirements pin `x.y.*` wildcards). With n = 137, CRA-SME REVIEW is 60% and `cvss7` FAIL is 46%. The conclusions are unchanged.
 
 ## Manual validation (registered; in progress)
+*(Update, Dec 2026: both independent ratings are complete and archived at https://doi.org/10.5281/zenodo.24217426. Before adjudication the raters agreed on 17/30 items, Cohen's κ = 0.145, 95% bootstrap CI −0.032 to 0.370. The 13 discordant items await adjudication, so no precision is reported yet. The text below is the original run report.)*
 The pre-registered sample has **0 `known_kev` units** (none exist) and **30 `known_high` units** (from 255 available). Because only one stratum exists, the stratum is not hidden from raters in practice. Rater sheets are in `../../validation/` and the coordinator key is in `coordinator/`. Status: awaiting two raters (VALIDATION.md).
 
 ## Exploratory (not registered; label as such in any paper)
