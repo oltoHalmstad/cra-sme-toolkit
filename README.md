@@ -1,6 +1,6 @@
 # CRA-SME Toolkit
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23502171.svg)](https://doi.org/10.5281/zenodo.23502171)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25489248.svg)](https://doi.org/10.5281/zenodo.25489248)
 [![ci](https://github.com/oltoHalmstad/cra-sme-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/oltoHalmstad/cra-sme-toolkit/actions/workflows/ci.yml)
 ![licence: Apache-2.0 (code) / CC BY 4.0 (docs, data)](https://img.shields.io/badge/licence-Apache--2.0%20%7C%20CC%20BY%204.0-blue)
 
@@ -11,16 +11,16 @@
 ## Install and run
 ```bash
 git clone https://github.com/oltoHalmstad/cra-sme-toolkit && cd cra-sme-toolkit
-# (or download the earlier v1.3.0 archive from https://doi.org/10.5281/zenodo.23502171)
+# Version 1.3.1 archive: https://doi.org/10.5281/zenodo.25489248
 python -m pip install -e ".[test,notebooks]"     # Python ≥ 3.12
 pytest                                            # needs the [test] extra
 python tools/run_notebooks.py                     # re-execute the eight notebooks
 ```
 
 ## How to cite
-For [v1.3.1](https://github.com/oltoHalmstad/cra-sme-toolkit/tree/v1.3.1), cite the GitHub version until a version-specific DOI is available. The DOI badge and citation below refer to v1.3.0. GitHub's "Cite this repository" button reads `CITATION.cff`.
+Cite the version used in your research. [Version 1.3.1](https://github.com/oltoHalmstad/cra-sme-toolkit/releases/tag/v1.3.1) is archived on Zenodo. The [v1.3.0 archive](https://doi.org/10.5281/zenodo.23502171) remains available for earlier studies.
 
-> Torstensson, O., & Prokopovych-Tkachenko, D. (2026). *CRA-SME Toolkit: a risk-driven, evidence-based research toolkit for EU Cyber Resilience Act implementation in SMEs* (Version 1.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23502171
+> Torstensson, O., & Prokopovych-Tkachenko, D. (2026). *CRA-SME Toolkit: a risk-driven, evidence-based research toolkit for EU Cyber Resilience Act implementation in SMEs* (Version 1.3.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25489248
 
 ## Authors and contributors
 - **Olga Torstensson** ([ORCID 0009-0007-2169-6851](https://orcid.org/0009-0007-2169-6851); School of Information Technology, Halmstad University): concept, research design, maintainer.

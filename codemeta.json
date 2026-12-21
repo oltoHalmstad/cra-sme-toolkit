@@ -47,6 +47,6 @@
     "jsonschema>=4.21"
   ],
   "developmentStatus": "active",
-  "identifier": "https://github.com/oltoHalmstad/cra-sme-toolkit/tree/v1.3.1",
+  "identifier": "https://doi.org/10.5281/zenodo.25489248",
   "codeRepository": "https://github.com/oltoHalmstad/cra-sme-toolkit"
 }
